@@ -1,0 +1,39 @@
+{
+  "source": "https://github.com/Small-tailqwq/dsh-deep-whale",
+  "package": "maid-atelier skin, installed locally at ~/.dsh/skins/maid-atelier (linked from the profile)",
+  "artworkLicense": "CC BY-NC-SA 4.0",
+  "attribution": [
+    "上善 — original whale-girl character design — https://www.pixiv.net/users/62155430",
+    "zipzip — DeepSeek-element maid redesign (GPT Image 2) — https://www.pixiv.net/users/18604994",
+    "Small-tailqwq — maid-atelier skin assets used here — https://github.com/Small-tailqwq/dsh-deep-whale"
+  ],
+  "files": [
+    {
+      "pluginFile": "assets/off.webp",
+      "role": "off-peak card illustration",
+      "embeddedInSkin": "maid-atelier client.js, image 22 of the embedded set",
+      "dimensions": "627x1254",
+      "bytes": 118588
+    },
+    {
+      "pluginFile": "assets/peak.webp",
+      "role": "peak card illustration",
+      "embeddedInSkin": "maid-atelier client.js, image 23 of the embedded set",
+      "dimensions": "627x1254",
+      "bytes": 89946
+    },
+    {
+      "pluginFile": "assets/face.png",
+      "role": "badge avatar (chibi head)",
+      "embeddedInSkin": "maid-atelier client.js, image 26 of the embedded set",
+      "dimensions": "192x192",
+      "bytes": 60234
+    },
+    {
+      "pluginFile": "icon.png",
+      "role": "plugin inventory icon; byte-identical copy of assets/face.png",
+      "dimensions": "192x192",
+      "bytes": 60234
+    }
+  ]
+}

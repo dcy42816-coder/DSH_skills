@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek API peak meter",
+    "description": "Shows whether DeepSeek API pricing is at peak or off-peak right now, with the whale girl, a countdown, a 24-hour timeline and the current model rates."
+  }
+}

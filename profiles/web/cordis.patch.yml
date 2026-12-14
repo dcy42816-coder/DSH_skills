@@ -1,0 +1,1956 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists, `!!js` expressions allowed).
+#
+# 注意：条目必须写在 "dsh-skin managed" 区块【外面】。dsh-skin 管理器切换皮肤时
+# 会整块重写那个区块，块内的非 skin 条目会被静默丢弃。
+
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
+
+- id: dsh-connect-workbuddy
+  name: dsh-connect-workbuddy
+  config:
+    accounts:
+      cn: d73d171be62e01f6f769a248
+    regions:
+      cn:
+        enabled: true
+        showCreditsInMainUi: true
+        showNewModelsInMainUi: false
+        creditPosition: composer
+        lastCatalog:
+          - creditMultiplier: 0.15
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 优先响应速度，适合简单任务与快速问答
+            descriptionEn: Prioritizes speed for simple tasks and quick answers
+            supportsToolCall: true
+            id: fast-model
+            name: 快速
+            contextWindow: 300000
+            maxTokens: 48000
+          - creditMultiplier: 0.5
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 兼顾速度与质量，适合大多数日常工作
+            descriptionEn: Balances speed and quality for most everyday tasks
+            supportsToolCall: true
+            id: balanced-model
+            name: 均衡
+            contextWindow: 300000
+            maxTokens: 48000
+          - creditMultiplier: 1
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 优先深度与准确性，适合复杂分析和高要求任务
+            descriptionEn: Prioritizes depth and accuracy for complex analysis and
+              high-stakes tasks
+            supportsToolCall: true
+            id: deep-model
+            name: 极致
+            contextWindow: 300000
+            maxTokens: 48000
+          - creditMultiplier: 0.29
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            id: hy4std
+            name: Hy4
+            contextWindow: 960000
+            maxTokens: 64000
+          - creditMultiplier: 0
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            promos:
+              - id: hy4-flash-free-trial-202611
+                source: promotion
+                modelIds:
+                  - hy4flash-free
+                badge:
+                  label: 限时免费
+                  color: "#009273"
+                  display: activeOnly
+                hover:
+                  textZh: 11月16日–11月30日，每日赠送免费额度。
+                schedule:
+                  timezone: Asia/Shanghai
+                  validFrom: 1794758400000
+                  validUntil: 1796054400000
+                discount:
+                  multiplier: 0
+                  displayMode: replace
+                priority: 200
+              - id: hy4-flash-free-trial-202612
+                source: promotion
+                modelIds:
+                  - hy4flash-free
+                badge:
+                  label: 限时免费
+                  color: "#FF0000"
+                  display: activeOnly
+                hover:
+                  textZh: 12月1日–12月31日，每日赠送免费额度，订阅用户享更高配额。
+                schedule:
+                  timezone: Asia/Shanghai
+                  validFrom: 1796054400000
+                  validUntil: 1798732800000
+                discount:
+                  multiplier: 0
+                  displayMode: replace
+                priority: 200
+            id: hy4flash-free
+            name: Hy4 flash
+            contextWindow: 960000
+            maxTokens: 64000
+          - creditMultiplier: 0.03
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            id: hy4flash
+            name: Hy4 flash
+            contextWindow: 960000
+            maxTokens: 64000
+          - creditMultiplier: 0.35
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            id: minimax-m4
+            name: MiniMax-M4
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.11
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            promos:
+              - id: ds-discount-daytime-badge-202608
+                source: promotion
+                modelIds:
+                  - deepseek-v4-flash-ioa
+                  - deepseek-v4.1-flash
+                  - deepseek-v4-pro-ioa
+                  - deepseek-v4-flash
+                  - deepseek-v4-pro
+                badge:
+                  label: 夜间折扣
+                  color: "#009273"
+                hover:
+                  textZh: 周一至周五 09:00–12:00、14:00–18:00 属高峰原价，非高峰期积分5折
+                schedule:
+                  timezone: Asia/Shanghai
+                  daily:
+                    - start: 0:00
+                      end: 23:59
+                priority: 50
+            id: deepseek-v4.1-flash
+            name: DeepSeek-V4.1-Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.69
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: glm-5.4
+            name: GLM-5.4
+            contextWindow: 1000000
+            maxTokens: 32768
+          - creditMultiplier: 0.69
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: glm-5.3
+            name: GLM-5.3
+            contextWindow: 1000000
+            maxTokens: 64000
+          - creditMultiplier: 0.08
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: glm-5.3-flash
+            name: GLM-5.3-Flash
+            contextWindow: 1000000
+            maxTokens: 131072
+          - creditMultiplier: 0.79
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+                - xhigh
+              defaultEffort: high
+              canDisableThinking: true
+            promos:
+              - id: glm-52-night-discount-202607
+                source: promotion
+                modelIds:
+                  - glm-5.2
+                badge:
+                  label: 夜间折扣
+                  color: "#009273"
+                hover:
+                  textZh: 每晚 23:00—次日 8:00 积分限时立减，错峰用更省
+                schedule:
+                  timezone: Asia/Shanghai
+                  daily:
+                    - start: 23:00
+                      end: 7:50
+                discount:
+                  multiplier: 0.5
+                  displayMode: strikethrough
+                priority: 100
+              - id: glm-52-night-discount-daytime-badge-202607
+                source: promotion
+                modelIds:
+                  - glm-5.2
+                badge:
+                  label: 夜间折扣
+                  color: "#009273"
+                hover:
+                  textZh: 每晚 23:00—次日 8:00 积分限时立减，错峰用更省
+                schedule:
+                  timezone: Asia/Shanghai
+                  daily:
+                    - start: 7:50
+                      end: 23:00
+                priority: 50
+            id: glm-5.2
+            name: GLM-5.2
+            contextWindow: 1000000
+            maxTokens: 64000
+          - creditMultiplier: 0.08
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: max
+              canDisableThinking: false
+            promos:
+              - id: space-bunny-discount-202610
+                source: promotion
+                modelIds:
+                  - space-bunny
+                badge:
+                  label: 限时折扣
+                  shortLabel: 折扣
+                  color: "#009273"
+                hover:
+                  textZh: 10月2日-10月7日，享限时折扣。
+                schedule:
+                  timezone: Asia/Shanghai
+                  validFrom: 1790870400000
+                  validUntil: 1791388800000
+                priority: 100
+            id: space-bunny
+            name: Space-Bunny
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.08
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: max
+              canDisableThinking: false
+            id: minimax-m3.1-flash
+            name: MiniMax-M3.1-Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.97
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: kimi-k3.1-pro
+            name: Kimi-K3.1-Pro
+            contextWindow: 1000000
+            maxTokens: 32000
+          - creditMultiplier: 1.62
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            id: kimi-k3-1
+            name: Kimi-K3
+            contextWindow: 1000000
+            maxTokens: 32000
+          - creditMultiplier: 0.77
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: kimi-k2.8-preview
+            name: Kimi-K2.8-Preview
+            contextWindow: 1000000
+            maxTokens: 64000
+          - creditMultiplier: 0.51
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+                - xhigh
+              defaultEffort: high
+              canDisableThinking: true
+            promos:
+              - id: ds-discount-daytime-badge-202608
+                source: promotion
+                modelIds:
+                  - deepseek-v4-flash-ioa
+                  - deepseek-v4.1-flash
+                  - deepseek-v4-pro-ioa
+                  - deepseek-v4-flash
+                  - deepseek-v4-pro
+                badge:
+                  label: 夜间折扣
+                  color: "#009273"
+                hover:
+                  textZh: 周一至周五 09:00–12:00、14:00–18:00 属高峰原价，非高峰期积分5折
+                schedule:
+                  timezone: Asia/Shanghai
+                  daily:
+                    - start: 0:00
+                      end: 23:59
+                priority: 50
+            id: deepseek-v4-pro
+            name: DeepSeek-V4-Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.33
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            id: step-5
+            name: Step-5
+            contextWindow: 1000000
+            maxTokens: 64000
+          - creditMultiplier: 0.13
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            id: mimo-v2.6-pro
+            name: Xiaomi MiMo-V2.6-Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.33
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            id: step-5-preview
+            name: Step-5-Preview
+            contextWindow: 1000000
+            maxTokens: 64000
+        enabledModelIds:
+          - deepseek-v4.1-flash
+          - deepseek-v4-pro
+          - glm-5.3
+          - hy4flash-free
+          - kimi-k3.1-pro
+          - glm-5.4
+        imageModelIds:
+          - hy4std
+          - deepseek-v4.1-flash
+          - glm-5.3-flash
+          - space-bunny
+          - minimax-m3.1-flash
+          - kimi-k3-1
+          - hy4flash-free
+          - glm-5.4
+          - glm-5.3
+          - deepseek-v4-pro
+          - kimi-k3.1-pro
+        preferredImageModel: ""
+        cnBase: ""
+        imageToolEnabled: false
+        videoToolEnabled: false
+        preferredVideoModels: {}
+        offModelIds: []
+        imageSelectionExplicit: true
+        contextBudgets: {}
+        defaultThinkingEfforts: {}
+        pool:
+          enabled: true
+          targetModelId: hy4flash-free
+          memberAccountIds:
+            - 3833db18ff68d0d898188fd6
+            - 587f2efa33e9cac12d90ffb8
+          orderAccountIds: []
+          probeInputTokens: 0
+          autoCheckin: true
+          growthRedeem: true
+          growthActivity: true
+      global:
+        enabled: false
+        showCreditsInMainUi: true
+        showNewModelsInMainUi: false
+        creditPosition: composer
+        lastCatalog:
+          - id: fast-model
+            name: Fast
+            contextWindow: 200000
+            maxTokens: 32000
+            creditMultiplier: 0.34
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 响应快，适合简单任务
+            descriptionEn: Fast responses for simple tasks
+            supportsToolCall: true
+          - id: balanced-model
+            name: Balanced
+            contextWindow: 256000
+            maxTokens: 32000
+            creditMultiplier: 0.59
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 速度与质量兼顾，日常工作首选
+            descriptionEn: Balanced speed and quality for daily working
+            supportsToolCall: true
+          - id: primary-model
+            name: Primary
+            contextWindow: 272000
+            maxTokens: 72000
+            creditMultiplier: 3.31
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 高质量输出，胜任复杂任务
+            descriptionEn: High-quality output for complex challenges
+            supportsToolCall: true
+          - id: hy4-preview
+            name: Hy4 Preview
+            contextWindow: 1000000
+            maxTokens: 64000
+            creditMultiplier: 0.29
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 混元思考模型，具有增强的推理能力
+            descriptionEn: Hunyuan's thinking model with enhanced reasoning capabilities
+            supportsToolCall: true
+          - id: hy3
+            name: Hy3
+            contextWindow: 192000
+            maxTokens: 64000
+            creditMultiplier: 0
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 混元思考模型，具有增强的推理能力
+            descriptionEn: Hunyuan's thinking model with enhanced reasoning capabilities
+            supportsToolCall: true
+          - id: deepseek-v4.1-flash
+            name: Deepseek-V4.1-Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 0
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+            descriptionZh: DeepSeek 旗舰模型，支持 1M 上下文窗口，原生多模态
+            descriptionEn: DeepSeek flagship model, supporting 1M context window, native
+              multimodal model
+            supportsToolCall: true
+          - id: deepseek-v4.1-flash-sg
+            name: Deepseek-V4.1-Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 0.03
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+            descriptionZh: DeepSeek 旗舰模型，支持 1M 上下文窗口，原生多模态
+            descriptionEn: DeepSeek flagship model, supporting 1M context window, native
+              multimodal model
+            supportsToolCall: true
+          - id: gpt-6-astra
+            name: GPT-6-Astra
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 6.67
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: OpenAI 旗舰模型，擅长复杂推理与长程任务
+            descriptionEn: OpenAI's flagship model for complex reasoning and long-horizon task
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gpt-6.1-sol
+            name: GPT-6.1-Sol
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 1.33
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+              defaultEffort: high
+            descriptionZh: 专为复杂编码和智能体工作流构建的模型
+            descriptionEn: Built for complex coding and agentic workflows.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gpt-6-sol
+            name: GPT-6-Sol
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 1.33
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+              defaultEffort: high
+            descriptionZh: 专为复杂编码和智能体工作流构建的模型
+            descriptionEn: Built for complex coding and agentic workflows.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gpt-6-luna
+            name: GPT-6-Luna
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 0.07
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+              defaultEffort: high
+            descriptionZh: 专为单一聚焦、高吞吐量任务打造的高效模型
+            descriptionEn: Most efficient model for focused, high-volume tasks.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gpt-5.6-sol
+            name: GPT-5.6-Sol
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 3.47
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: OpenAI 旗舰模型，擅长复杂推理与长程任务
+            descriptionEn: OpenAI's flagship model for complex reasoning and long-horizon task
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gpt-5.6-terra
+            name: GPT-5.6-Terra
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 1.39
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: OpenAI 均衡模型，兼顾能力、速度与成本
+            descriptionEn: OpenAI's balanced model for capability, speed, and cost
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gpt-5.6-luna
+            name: GPT-5.6-Luna
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 0.14
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: OpenAI 轻量模型，响应快速，适合日常任务
+            descriptionEn: OpenAI's lightweight model for fast responses and everyday tasks
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gpt-5.5
+            name: GPT-5.5
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 3.31
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: OpenAI 旗舰编码模型，擅长长程任务
+            descriptionEn: OpenAI's flagship model, excelling at long-horizon tasks
+            supportsToolCall: true
+          - id: gpt-5.4
+            name: GPT-5.4
+            contextWindow: 272000
+            maxTokens: 72000
+            creditMultiplier: 1.65
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: OpenAI 旗舰编码模型，擅长长程任务
+            descriptionEn: OpenAI's flagship model, excelling at long-horizon tasks
+            supportsToolCall: true
+          - id: grok-4.7
+            name: Grok-4.7
+            contextWindow: 500000
+            maxTokens: 128000
+            creditMultiplier: 1.9
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+              defaultEffort: high
+            descriptionZh: SpaceXAI 打造的前沿模型，专为编程、智能体任务及知识型工作而设计。
+            descriptionEn: SpaceXAI's frontier model built for coding, agentic tasks, and
+              knowledge work.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gemini-3.8-flash
+            name: Gemini-3.8-Flash
+            contextWindow: 1000000
+            maxTokens: 65536
+            creditMultiplier: 0.95
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+              defaultEffort: medium
+            descriptionZh: 能力均衡，适合日常使用
+            descriptionEn: Built for long-horizon coding and autonomous agents.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: glm-5.3-flash
+            name: GLM-5.3-Flash
+            contextWindow: 1000000
+            maxTokens: 32000
+            creditMultiplier: 0.08
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 原生多模态模型，擅长视觉理解与专业任务
+            descriptionEn: Native multimodal model, excelling at visual understanding and
+              professional tasks
+            supportsToolCall: true
+          - id: glm-5.3
+            name: GLM-5.3
+            contextWindow: 1000000
+            maxTokens: 48000
+            creditMultiplier: 0.69
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 能力均衡，适合日常使用
+            descriptionEn: Great for daily use
+            supportsToolCall: true
+          - id: glm-5.2
+            name: GLM-5.2
+            contextWindow: 1000000
+            maxTokens: 48000
+            creditMultiplier: 0.79
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+                - xhigh
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 1M 上下文，擅长长程任务
+            descriptionEn: 1M context, built for long-horizon tasks.
+            supportsToolCall: true
+          - id: minimax-m3.1-flash
+            name: MiniMax-M3.1-Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 0.08
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: max
+              canDisableThinking: false
+            descriptionZh: 原生多模态，擅长office、agentic、编程任务，推理速度优异
+            descriptionEn: Natively multimodal, strong at Office, agentic, and coding tasks,
+              with excellent inference speed.
+            supportsToolCall: true
+          - id: kimi-k3.1-pro
+            name: Kimi-K3.1-Pro
+            contextWindow: 1000000
+            maxTokens: 32000
+            creditMultiplier: 0.97
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: Kimi 全新旗舰模型，3万亿级参数。办公、代码、3D 创作与长程 Agent 能力全面升级。
+            descriptionEn: Kimi's new flagship model. Office work, coding, 3D creation, and
+              long-horizon agent capabilities, all fully upgraded.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: kimi-k3.1-pro-highspeed
+            name: Kimi-K3.1-Pro-Highspeed
+            contextWindow: 1000000
+            maxTokens: 32000
+            creditMultiplier: 1.56
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: K3.1 Pro 高速版本，响应速度提升至 K3.1 Pro 的 2–3 倍，交互更流畅。
+            descriptionEn: Delivering 2–3× the speed of K3.1 Pro for smoother interactions.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: kimi-k3
+            name: Kimi-K3
+            contextWindow: 1000000
+            maxTokens: 32000
+            creditMultiplier: 1.62
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 擅长处理复杂的长程自主任务，前端开发能力突出，同时在知识工作与科研推理上表现出色。
+            descriptionEn: Excels at complex, long-horizon autonomous tasks, with standout
+              front-end skills and strong knowledge work and scientific
+              reasoning
+            supportsToolCall: true
+          - id: max-model
+            name: Max
+            contextWindow: 272000
+            maxTokens: 72000
+            creditMultiplier: 1.33
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 更强的推理能力，适合复杂任务和高质量创作
+            descriptionEn: Stronger reasoning for complex tasks and high-quality creation
+            supportsToolCall: true
+          - id: hy4std
+            name: Hy4
+            contextWindow: 960000
+            maxTokens: 64000
+            creditMultiplier: 0.29
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 最新旗舰模型，Agent与多模专长
+            descriptionEn: "Latest Flagship Model: Agentic and Multimodal Expertise"
+            supportsToolCall: true
+          - id: hy4flash
+            name: Hy4 flash
+            contextWindow: 960000
+            maxTokens: 64000
+            creditMultiplier: 0.03
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 最新旗舰模型，Agent与多模专长
+            descriptionEn: "Latest Flagship Model: Agentic and Multimodal Expertise"
+            supportsToolCall: true
+          - id: hy4flash-free
+            name: Hy4 flash
+            contextWindow: 960000
+            maxTokens: 64000
+            creditMultiplier: 0
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 最新旗舰模型，Agent与多模专长
+            descriptionEn: "Latest Flagship Model: Agentic and Multimodal Expertise"
+            supportsToolCall: true
+            promos:
+              - id: hy4-flash-free-trial-202611
+                source: promotion
+                modelIds:
+                  - hy4flash-free
+                badge:
+                  label: Free now
+                  color: "#FF0000"
+                  display: activeOnly
+                hover:
+                  textZh: "Nov 16–30: Receive a daily free allowance. Subscribers enjoy higher
+                    quotas."
+                schedule:
+                  timezone: Asia/Shanghai
+                  validFrom: 1794758400000
+                  validUntil: 1796054400000
+                discount:
+                  multiplier: 0
+                  displayMode: replace
+                priority: 200
+          - id: gpt-6.2-astra
+            name: GPT-6.2-Astra
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 4.34
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: OpenAI 旗舰模型，擅复杂推理与长程任务
+            descriptionEn: Flagship model for complex reasoning and long-running tasks
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gpt-6.2-sol
+            name: GPT-6.2-Sol
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 1.09
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: OpenAI 高效通用模型，日常任务首选
+            descriptionEn: Efficient general-purpose model for everyday tasks
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gpt-6.1-terra
+            name: GPT-6.1-Terra
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 0.54
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: OpenAI 稳健模型，擅长结构化输出与文档处理
+            descriptionEn: Robust model for structured output and document processing
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: glm-5.4
+            name: GLM-5.4
+            contextWindow: 1000000
+            maxTokens: 32768
+            creditMultiplier: 0.69
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 原生多模态模型，擅长视觉理解与专业任务
+            descriptionEn: Native multimodal model, excelling at visual understanding and
+              professional tasks.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gemini-4-carbon
+            name: Gemini-4-Carbon
+            contextWindow: 1000000
+            maxTokens: 65536
+            creditMultiplier: 2.04
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 专为复杂软件工程、数学与科学问题求解、高事实准确性以及自主多步智能体而设计
+            descriptionEn: Built for complex software engineering, math and science
+              problems, high factual accuracy, and autonomous multi-step agents.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - gemini-4-carbon
+                  - gemini-4-argon
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+          - id: gemini-4-argon
+            name: Gemini-4-Argon
+            contextWindow: 1000000
+            maxTokens: 65536
+            creditMultiplier: 2.04
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+              defaultEffort: medium
+            descriptionZh: 为软件工程、企业知识工作、网络安全防御等复杂工作流提供前沿性能
+            descriptionEn: Frontier performance for complex workflows — software
+              engineering, enterprise knowledge work, cybersecurity defense.
+            supportsToolCall: true
+            promos:
+              - id: gpt-pro-only
+                source: tier
+                modelIds:
+                  - gpt-6.2-astra
+                  - gpt-6-astra
+                  - gpt-6.2-sol
+                  - gpt-6.1-sol
+                  - gpt-6-sol
+                  - gpt-6.1-terra
+                  - gpt-6-luna
+                  - gpt-5.6-sol
+                  - gpt-5.6-terra
+                  - gpt-5.6-luna
+                  - grok-4.7
+                  - gemini-3.8-flash
+                  - gemini-4-carbon
+                  - gemini-4-argon
+                  - glm-5.4
+                  - kimi-k3.1-pro
+                  - kimi-k3.1-pro-highspeed
+                badge:
+                  label: Pro Only
+                  labelEn: Pro Only
+                  color: "#009273"
+                hover:
+                  textZh: 模型仅面向 Pro 用户开放。
+                  textEn: Exclusive to Pro subscribers.
+                priority: 200
+        enabledModelIds: []
+        imageModelIds: []
+        preferredImageModel: ""
+        cnBase: ""
+        imageToolEnabled: false
+        videoToolEnabled: false
+        preferredVideoModels: {}
+        offModelIds: []
+        imageSelectionExplicit: false
+        contextBudgets: {}
+        defaultThinkingEfforts: {}
+        pool:
+          enabled: true
+          targetModelId: ""
+          probeInputTokens: 0
+          memberAccountIds:
+            - 210046564ed406520dedeb6b
+          autoCheckin: false
+          growthRedeem: true
+          growthActivity: true
+          orderAccountIds: []
+
+- id: agent-preset-registry
+  name: "@deepseek-ai/dsh-agent-preset-registry"
+  config:
+    default: standard
+    selectedDefault: cordis
+
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      heyroute:
+        displayName: HeyRoute 中转站 GPT
+        api: openai-completions
+        baseURL: https://cn.heyroute.ai/v1
+        apiKeyEnv: HEYROUTE_API_KEY
+        defaultContextWindow: 1050000
+        defaultMaxTokens: 128000
+        models:
+          - id: gpt-6-astra
+            name: HeyRoute · GPT-6-Astra
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+          - id: gpt-6.2-astra
+            name: HeyRoute · GPT-6.2-Astra
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+          - id: gpt-6-sol
+            name: HeyRoute · GPT-6-Sol
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+          - id: gpt-6.2-sol
+            name: HeyRoute · GPT-6.2-Sol
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+          - id: gpt-6.1-sol
+            name: HeyRoute · GPT-6.1-Sol
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+          - id: gpt-6.1-terra
+            name: HeyRoute · GPT-6.1-Terra
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+      heyroute-uncensored:
+        displayName: HeyRoute 网络测试
+        api: openai-completions
+        baseURL: https://cn.heyroute.ai/v1
+        apiKeyEnv: HEYROUTE_UNCENSORED_API_KEY
+        defaultContextWindow: 1000000
+        defaultMaxTokens: 128000
+        models:
+          - id: deepseek-v4.1-flash-1017-uncensored
+            name: 网络测试 · DeepSeek-V4.1-Flash-1017
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: glm-5.3-flash-uncensored
+            name: 网络测试 · GLM-5.3-Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: glm-5.3-uncensored
+            name: 网络测试 · GLM-5.3
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: hy4-uncensored
+            name: 网络测试 · Hy4
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+          - id: kimi-k3.1-pro-uncensored
+            name: 网络测试 · Kimi-K3.1-Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+      apinebula-gemini:
+        displayName: apinebula gemini反重力
+        api: openai-completions
+        baseURL: https://apinebula.cc/v1
+        apiKeyEnv: APINEBULA_API_KEY
+        defaultContextWindow: 1000000
+        defaultMaxTokens: 65536
+        models:
+          - id: gemini-4-carbon
+            name: 反重力 · Gemini-4-Carbon
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: gemini-4-hydrogen
+            name: 反重力 · Gemini-4-Hydrogen
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+          - id: gemini-4-neon
+            name: 反重力 · Gemini-4-Neon
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+- id: subagent-model-selection-settings
+  name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
+  config:
+    enabled: true
+    allowedModels:
+      - provider: workbuddy
+        model: hy4flash-free
+      - provider: workbuddy
+        model: deepseek-v4.1-flash
+      - provider: workbuddy
+        model: glm-5.3
+      - provider: workbuddy
+        model: deepseek-v4-pro
+      - provider: heyroute-uncensored
+        model: kimi-k3.1-pro-uncensored
+      - provider: heyroute-uncensored
+        model: hy4-uncensored
+      - provider: heyroute-uncensored
+        model: glm-5.3-uncensored
+      - provider: heyroute-uncensored
+        model: glm-5.3-flash-uncensored
+      - provider: heyroute-uncensored
+        model: deepseek-v4.1-flash-1017-uncensored
+
+- id: subagent
+  name: "@deepseek-ai/dsh-subagent"
+  config:
+    maxDepth: 2
+    maxActiveSubagents: 8
+
+# 关掉「DeepSeek 账号」这一组模型（provider: deepseek-account，走 x-dsh-auth-token）。
+# 只停模型路由；账号登录服务（deepseek-account）和网页搜索继续保留。
+- id: llm-deepseek-account
+  name: "@deepseek-ai/dsh-llm-deepseek-account"
+  disabled: true
+
+# 这两行必须待在 managed 区块外面：皮肤管理器切换皮肤时整块重写那个区块，
+# 块内的非 skin 条目会被静默丢弃（默认模型会回落、主题会丢）。
+- id: ui-theme
+  name: "@deepseek-ai/dsh-client-ui-theme"
+  config:
+    preference: dark
+
+# 本地 MCP：winctl-mcp 提供 Windows 桌面读写（截屏按窗口/区域、点击、输入）。
+# uv tool install winctl-mcp 装出的可执行文件；PATH 里没有它的目录，用绝对路径。
+# 指向桌面的会话语义：需要有交互式桌面，无图形会话时截屏无效。
+#
+# enabled: false —— 桌面操作改由 skill `winctl-desktop` 按需手动调用，
+# 那个 skill 带 disable-model-invocation，必须用户点头才启用。
+# 想恢复常驻工具就把这里改回 true，然后重启 dsh web。
+- id: mcp-manager
+  config:
+    servers:
+      winctl:
+        transport: stdio
+        command: 'C:\Users\1\.local\bin\winctl-mcp.exe'
+        args: []
+        enabled: false
+        startupTimeoutMs: 45000
+
+# 默认模型。model-visibility 隐藏了一个组时会自动把这里换成第一个可见组，
+# 换之前若本行在 managed 区块里，下次切皮肤就会被冲掉。
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: workbuddy
+    model: deepseek-v4.1-flash
+
+# --- dsh-skin managed (auto-generated; do not edit) ---
+- id: ui-skin-maid-atelier
+  disabled: true
+- id: ui-skin-orca-link
+  disabled: true
+- id: model-visibility
+  name: "@xiaoyu/dsh-model-visibility"
+  config:
+    hidden:
+      providers: {}
+      models:
+        heyroute:
+          gpt-5.6-terra:
+            id: gpt-5.6-terra
+            name: HeyRoute · GPT-5.6-Terra
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+          gpt-5.6-sol:
+            id: gpt-5.6-sol
+            name: HeyRoute · GPT-5.6-Sol
+            contextWindow: 1050000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+    order: []
+    names: {}
+    originals: {}
+    modelOrder:
+      heyroute:
+        - gpt-6-astra
+        - gpt-6.2-astra
+        - gpt-6-sol
+        - gpt-6.2-sol
+        - gpt-6.1-sol
+        - gpt-6.1-terra
+        - gpt-5.6-sol
+        - gpt-5.6-terra
+
+# --- end dsh-skin managed ---

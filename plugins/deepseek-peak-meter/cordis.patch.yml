@@ -1,0 +1,3 @@
+- insert:
+    - id: deepseek-peak-meter
+      name: '@xiaoyu/dsh-peak-meter'

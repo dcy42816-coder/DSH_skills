@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek API 峰谷看板",
+    "description": "在输入框下方显示 DeepSeek API 现在是峰时还是谷时：鲸鱼娘立绘、倒计时、24 小时时段条和当前模型费率。"
+  }
+}

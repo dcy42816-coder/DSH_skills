@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paste as file card",
+    "description": "Pasting a large block of code or text into the composer turns it into a file card, leaving only a small chip in the input box like the DeepSeek web page. The file travels with the message and can be opened from the conversation. A bundled cleanup tool lists and reclaims attachment objects that no session references any more."
+  }
+}

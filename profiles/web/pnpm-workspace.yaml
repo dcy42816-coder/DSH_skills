@@ -1,0 +1,16 @@
+packages:
+  - .
+
+nodeLinker: hoisted
+autoInstallPeers: false
+minimumReleaseAgeExclude:
+  - dsh-connect-workbuddy@5.31.0
+  - dsh-plugin-wallpaper-engine-about-notice@1.5.2
+  - dsh-plugin-wallpaper-engine-fonts@1.5.2
+  - dsh-plugin-wallpaper-engine-fx@1.5.2
+  - dsh-plugin-wallpaper-engine-glass@1.5.2
+  - dsh-plugin-wallpaper-engine-mascot-avatar@1.5.2
+  - dsh-plugin-wallpaper-engine-media-bridge@1.5.2
+  - dsh-plugin-wallpaper-engine-parallax@1.5.2
+  - dsh-plugin-wallpaper-engine-pet-link@1.5.2
+  - dsh-plugin-wallpaper-engine@1.5.2
